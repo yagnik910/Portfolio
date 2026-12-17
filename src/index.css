@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #171923;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #171923;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+/* Custom Light Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f8fc;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5d9e4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #635bff;
+}
+
+/* Subtle light decorative dot/grid backdrop */
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 25, 35, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 25, 35, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Animated gradient text */
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animated-gradient-text {
+  background: linear-gradient(120deg, #635bff, #8b5cf6, #3182f6, #635bff);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 7s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animated-gradient-text {
+    animation: none;
+  }
+}
