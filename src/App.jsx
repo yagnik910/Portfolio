@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import Navbar from './components/Navbar';
@@ -20,8 +20,6 @@ export default function App() {
   const [highlightedSkill, setHighlightedSkill] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
 
-  const contactNameRef = useRef(null);
-
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -31,9 +29,6 @@ export default function App() {
 
   const handleJumpToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => {
-      contactNameRef.current?.focus();
-    }, 450);
   };
 
   const handleJumpToProjects = (filter = 'All') => {
@@ -91,7 +86,7 @@ export default function App() {
             onInspectLocalProject={handleInspectLocalProject}
           />
           <SocialPresence />
-          <Contact nameInputRef={contactNameRef} onNotify={showToast} />
+          <Contact onNotify={showToast} />
         </main>
 
         <Footer />
